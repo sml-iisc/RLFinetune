@@ -17,15 +17,15 @@ Each column is one task and each row is one policy, all started from the same in
 <!-- assets/grid.html is generated with the videos; the table below mirrors it -->
 <table align="center">
   <tr><th></th><th>old task (LIBERO-90)</th><th>new task (LIBERO-10)</th></tr>
-  <tr><th>base policy</th><td><img src="assets/grid_base_l90.gif" width="512"></td><td><img src="assets/grid_base_l10.gif" width="512"></td></tr>
-  <tr><th>naive fine-tuning</th><td><img src="assets/grid_naive_l90.gif" width="512"></td><td><img src="assets/grid_naive_l10.gif" width="512"></td></tr>
-  <tr><th>ours (VAA-R)</th><td><img src="assets/grid_ours_l90.gif" width="512"></td><td><img src="assets/grid_ours_l10.gif" width="512"></td></tr>
+  <tr><th>base policy</th><td><img src="assets/grid_base_l90.gif" width="360"></td><td><img src="assets/grid_base_l10.gif" width="360"></td></tr>
+  <tr><th>naive fine-tuning</th><td><img src="assets/grid_naive_l90.gif" width="360"></td><td><img src="assets/grid_naive_l10.gif" width="360"></td></tr>
+  <tr><th>ours (VAA-R)</th><td><img src="assets/grid_ours_l90.gif" width="360"></td><td><img src="assets/grid_ours_l10.gif" width="360"></td></tr>
 </table>
 <p align="center"><a href="assets/grid.mp4">Combined video (mp4)</a></p>
 
 ## Method
 
-Fine-tuning a policy on new tasks with plain behaviour cloning overwrites what it could do before. VAA-R keeps the old skills by replaying the policy's own successful old-task rollouts next to the new-task demonstrations: the loss is `(1 - rho) * L_flow(new demos) + rho * L_flow(replay)`, where the replay set holds only episodes in which the reference policy succeeded. The replay share `rho` is not a hand-tuned constant. A controller measures the real old-task success of the policy being trained, on fresh episodes from an asynchronous rollout pool, and raises `rho` whenever that success falls more than `eta` below the reference policy's (`rho <- clip(rho + lr * (J_ref - J_old - eta), rho_min, rho_max)`). No value function, parameter projection or distillation target is required. Paper in preparation: [arXiv link placeholder](https://arxiv.org/abs/XXXX.XXXXX).
+Fine-tuning a policy on new tasks with plain behaviour cloning overwrites what it could do before. VAA-R keeps the old skills by replaying the policy's own successful old-task rollouts next to the new-task demonstrations: the loss is $\mathcal{L} = (1-\rho)\,\mathcal{L}_\mathrm{flow}(\text{new demos}) + \rho\,\mathcal{L}_\mathrm{flow}(\text{replay})$, where the replay set holds only episodes in which the reference policy succeeded. The replay share $\rho$ is not a hand-tuned constant. A controller measures the real old-task success of the policy being trained, on fresh episodes from an asynchronous rollout pool, and raises $\rho$ whenever that success falls more than $\eta$ below the reference policy's ($\rho \leftarrow \mathrm{clip}\big(\rho + \alpha\,(J_\mathrm{ref} - J_\mathrm{old} - \eta),\ \rho_{\min},\ \rho_{\max}\big)$). No value function, parameter projection or distillation target is required. Paper in preparation: [arXiv link placeholder](https://arxiv.org/abs/XXXX.XXXXX).
 
 ## Install
 
@@ -92,7 +92,7 @@ rlfinetune/
   policy.py       flow-matching action-chunk policy (transformer over states, proprio, past actions)
   data/           LIBERO -> episode stores (libero.py), clip loader (clips.py), stores (store.py), text embeddings (text.py)
   replay.py       the replay set: successful reference episodes as flow-matching targets
-  dual.py         the value-constraint controller on the replay share rho
+  dual.py         the value-constraint controller on the replay share ρ
   pool.py         asynchronous rollout pool (latest snapshot, one episode per process)
   rollout.py      closed-loop LIBERO rollouts: observations, chunk-to-OSC servo, recording
   collect.py      collect a replay set        eval.py   evaluate a checkpoint
