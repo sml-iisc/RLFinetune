@@ -23,7 +23,13 @@ Each column is one task and each row is one policy, all started from the same in
 </table>
 <p align="center"><a href="assets/grid.mp4">Combined video (mp4)</a></p>
 
+<p align="center"><img src="assets/paper/keyframes.png" width="860"></p>
+<p align="center"><sub>Key frames of the same episodes (Figure 1 of the paper). Numbers: mean success over the 35 old tasks that share scenes with the new ones, and over the 10 new tasks.</sub></p>
+
 ## Method
+
+<p align="center"><img src="assets/paper/method.png" width="860"></p>
+<p align="center"><sub>Overview (Figure 2 of the paper).</sub></p>
 
 Fine-tuning a policy on new tasks with plain behaviour cloning overwrites what it could do before. VAA keeps the old skills by replaying the policy's own successful old-task rollouts next to the new-task demonstrations: the loss is $`\mathcal{L} = (1-\rho)\,\mathcal{L}_\mathrm{flow}(\text{new demos}) + \rho\,\mathcal{L}_\mathrm{flow}(\text{replay})`$, where the replay set holds only episodes in which the reference policy succeeded. The replay share $`\rho`$ is not a hand-tuned constant. A controller measures the real old-task success of the policy being trained, on fresh episodes from an asynchronous rollout pool, and raises $`\rho`$ whenever that success falls more than $`\eta`$ below the reference policy's ($`\rho \leftarrow \mathrm{clip}\big(\rho + \alpha\,(J_\mathrm{ref} - J_\mathrm{old} - \eta),\ \rho_{\min},\ \rho_{\max}\big)`$, with step size $`\alpha`$). No value function, parameter projection or distillation target is required. Paper in preparation: [arXiv link placeholder](https://arxiv.org/abs/XXXX.XXXXX).
 
