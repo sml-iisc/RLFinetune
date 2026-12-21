@@ -178,7 +178,7 @@ def build(suite: str, args) -> None:
              action_valid=np.concatenate(cols["action_valid"]), action_mask=am, proprio_mask=pm,
              fps=np.float32(SRC_FPS), cameras=np.array(cams),
              cam_stride=np.array([IMG_STRIDE] * 2), cam_start=np.array(starts, np.int64),
-             cam_hw=hw, embodiment=np.array("franka_libero"), format=np.array("foresight_v2"))
+             cam_hw=hw, embodiment=np.array("franka_libero"))
     with open(os.path.join(tmp, "instructions.json"), "w") as f:
         json.dump(instr, f)
     shutil.rmtree(out, ignore_errors=True)
