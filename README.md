@@ -1,6 +1,6 @@
-<h1 align="center">Fine-tuning RL policies using auxiliary MDPs</h1>
+<h1 align="center">RL fine-tuning as a constrained MDP over policies</h1>
 <p align="center"><b>Fine-tune a robot policy on new tasks without forgetting the old ones.</b><br>
-Success-filtered self-replay with a value-constraint controller (VAA-R), for flow-matching action-chunk policies, on LIBERO.</p>
+Value-anchored adaptation (VAA): success-filtered self-replay with a value-constraint controller, for flow-matching action-chunk policies, on LIBERO.</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
