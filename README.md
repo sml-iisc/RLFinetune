@@ -19,13 +19,13 @@ Each column is one task and each row is one policy, all started from the same in
   <tr><th></th><th>old task (LIBERO-90)<br><i>"put the chocolate pudding to the left of the plate"</i></th><th>new task (LIBERO-10)<br><i>"put the white mug on the plate and put the chocolate pudding to the right of the plate"</i></th></tr>
   <tr><th>base policy</th><td><img src="assets/grid_base_l90.gif" width="360"></td><td><img src="assets/grid_base_l10.gif" width="360"></td></tr>
   <tr><th>naive fine-tuning</th><td><img src="assets/grid_naive_l90.gif" width="360"></td><td><img src="assets/grid_naive_l10.gif" width="360"></td></tr>
-  <tr><th>ours (VAA-R)</th><td><img src="assets/grid_ours_l90.gif" width="360"></td><td><img src="assets/grid_ours_l10.gif" width="360"></td></tr>
+  <tr><th>ours (VAA)</th><td><img src="assets/grid_ours_l90.gif" width="360"></td><td><img src="assets/grid_ours_l10.gif" width="360"></td></tr>
 </table>
 <p align="center"><a href="assets/grid.mp4">Combined video (mp4)</a></p>
 
 ## Method
 
-Fine-tuning a policy on new tasks with plain behaviour cloning overwrites what it could do before. VAA-R keeps the old skills by replaying the policy's own successful old-task rollouts next to the new-task demonstrations: the loss is $`\mathcal{L} = (1-\rho)\,\mathcal{L}_\mathrm{flow}(\text{new demos}) + \rho\,\mathcal{L}_\mathrm{flow}(\text{replay})`$, where the replay set holds only episodes in which the reference policy succeeded. The replay share $`\rho`$ is not a hand-tuned constant. A controller measures the real old-task success of the policy being trained, on fresh episodes from an asynchronous rollout pool, and raises $`\rho`$ whenever that success falls more than $`\eta`$ below the reference policy's ($`\rho \leftarrow \mathrm{clip}\big(\rho + \alpha\,(J_\mathrm{ref} - J_\mathrm{old} - \eta),\ \rho_{\min},\ \rho_{\max}\big)`$, with step size $`\alpha`$). No value function, parameter projection or distillation target is required. Paper in preparation: [arXiv link placeholder](https://arxiv.org/abs/XXXX.XXXXX).
+Fine-tuning a policy on new tasks with plain behaviour cloning overwrites what it could do before. VAA keeps the old skills by replaying the policy's own successful old-task rollouts next to the new-task demonstrations: the loss is $`\mathcal{L} = (1-\rho)\,\mathcal{L}_\mathrm{flow}(\text{new demos}) + \rho\,\mathcal{L}_\mathrm{flow}(\text{replay})`$, where the replay set holds only episodes in which the reference policy succeeded. The replay share $`\rho`$ is not a hand-tuned constant. A controller measures the real old-task success of the policy being trained, on fresh episodes from an asynchronous rollout pool, and raises $`\rho`$ whenever that success falls more than $`\eta`$ below the reference policy's ($`\rho \leftarrow \mathrm{clip}\big(\rho + \alpha\,(J_\mathrm{ref} - J_\mathrm{old} - \eta),\ \rho_{\min},\ \rho_{\max}\big)`$, with step size $`\alpha`$). No value function, parameter projection or distillation target is required. Paper in preparation: [arXiv link placeholder](https://arxiv.org/abs/XXXX.XXXXX).
 
 ## Install
 
@@ -68,7 +68,7 @@ scripts/collect_replay.sh runs/base/model_0025000.pt runs/replay 20
 python -m rlfinetune.replay --dir runs/replay --out runs/replay/ref_success.json
 ```
 
-**4. VAA-R** on the new suite (trainer on one GPU, rollout pool on the others):
+**4. VAA** on the new suite (trainer on one GPU, rollout pool on the others):
 
 ```bash
 TRAIN_GPUS=0 POOL_GPUS=1,2,3 POOL_PROCS=36 \
@@ -96,7 +96,7 @@ rlfinetune/
   pool.py         asynchronous rollout pool (latest snapshot, one episode per process)
   rollout.py      closed-loop LIBERO rollouts: observations, chunk-to-OSC servo, recording
   collect.py      collect a replay set        eval.py   evaluate a checkpoint
-  train.py        base training, plain fine-tuning and VAA-R in one loop
+  train.py        base training, plain fine-tuning and VAA in one loop
 configs/          YAML argument defaults        scripts/   launch scripts
 data/labels/      subgoal labels of the LIBERO-90 / LIBERO-10 demonstrations
 ```
