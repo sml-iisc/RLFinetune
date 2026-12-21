@@ -1,0 +1,16 @@
+# Plain fine-tuning of the base on LIBERO-10 (the naive baseline). Global batch 512 on one GPU
+# (micro-batch 32 x accum 16). The L10 store is tied to the L90 embedding row and statistics.
+stores: sim/libero_10
+alias: sim/libero_10=sim/libero_90
+labels: data/labels
+steps: 3000
+warmup: 200
+lr: 1.0e-4
+wd: 0.05
+batch: 32
+accum: 16
+workers: 8
+compile: true
+log_every: 20
+val_every: 1000
+save_every: 1000

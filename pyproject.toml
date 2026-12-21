@@ -1,0 +1,27 @@
+[project]
+name = "rlfinetune"
+version = "0.1.0"
+description = "Continual RL fine-tuning of a flow-matching robot policy without forgetting: success-filtered self-replay with a value-constraint controller (VAA-R), on LIBERO."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "torch>=2.3",
+    "h5py",
+]
+
+[project.optional-dependencies]
+# LIBERO simulator (rollouts, evaluation): install LIBERO from source, see README
+sim = ["robosuite==1.4.1", "mujoco", "bddl", "easydict", "gym", "hydra-core", "future", "cloudpickle"]
+# SigLIP-2 text embeddings of the instructions
+text = ["transformers>=4.49"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["rlfinetune*"]

@@ -1,0 +1,27 @@
+# VAA-R on LIBERO-10: fine-tuning with success-filtered self-replay of the base policy's LIBERO-90
+# episodes; the replay share rho is driven by the old-task success constraint (dual).
+# Same optimisation as finetune_libero10.yaml; the replay batch has the same size as the demo batch.
+stores: sim/libero_10
+alias: sim/libero_10=sim/libero_90
+labels: data/labels
+steps: 3000
+warmup: 200
+lr: 1.0e-4
+wd: 0.05
+batch: 32
+accum: 16
+workers: 8
+compile: true
+log_every: 20
+val_every: 1000
+save_every: 1000
+old_store: sim/libero_90
+eta: 0.05            # allowed drop of the old-task success
+rho0: 0.5
+rho_lr: 1.0
+rho_min: 0.1
+rho_max: 0.9
+rho_fixed: 0         # 1: constant rho (ablation)
+refresh_every: 50    # snapshot / dual update interval (steps)
+window: 90           # newest pool episodes per J_old estimate
+window_min: 90

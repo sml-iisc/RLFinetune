@@ -1,0 +1,18 @@
+# Ablation: VAA-R with a constant replay share (no dual); override with --rho0 0.1 / 0.25 / 0.5.
+stores: sim/libero_10
+alias: sim/libero_10=sim/libero_90
+labels: data/labels
+steps: 3000
+warmup: 200
+lr: 1.0e-4
+wd: 0.05
+batch: 32
+accum: 16
+workers: 8
+compile: true
+log_every: 20
+val_every: 1000
+save_every: 1000
+old_store: sim/libero_90
+rho0: 0.5
+rho_fixed: 1

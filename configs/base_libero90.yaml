@@ -1,0 +1,14 @@
+# Base training on LIBERO-90 (the old suite): 25k steps, global batch 512 on 8 GPUs (64 x 8, accum 1).
+stores: sim/libero_90
+labels: data/labels
+steps: 25000
+warmup: 1000
+lr: 3.0e-4
+wd: 0.05
+batch: 64
+accum: 1
+workers: 8
+compile: true
+log_every: 50
+val_every: 2500
+save_every: 2500
