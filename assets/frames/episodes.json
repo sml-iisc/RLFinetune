@@ -1,0 +1,44 @@
+{
+ "base_l90": {
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": true,
+  "init": 1,
+  "control_steps": 90,
+  "source": "task69_init1_succ.mp4"
+ },
+ "base_l10": {
+  "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "success": false,
+  "init": 1,
+  "control_steps": 520,
+  "source": "task6_init1_fail.mp4"
+ },
+ "naive_l90": {
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": false,
+  "init": 1,
+  "control_steps": 400,
+  "source": "task69_init1_fail.mp4"
+ },
+ "naive_l10": {
+  "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "success": true,
+  "init": 1,
+  "control_steps": 220,
+  "source": "task6_init1_succ.mp4"
+ },
+ "ours_l90": {
+  "instruction": "put the chocolate pudding to the left of the plate",
+  "success": true,
+  "init": 1,
+  "control_steps": 92,
+  "source": "task69_init1_succ.mp4"
+ },
+ "ours_l10": {
+  "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "success": true,
+  "init": 1,
+  "control_steps": 232,
+  "source": "task6_init1_succ.mp4"
+ }
+}
