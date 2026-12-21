@@ -24,21 +24,21 @@
   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
   "success": true,
   "init": 1,
-  "control_steps": 220,
+  "control_steps": 208,
   "source": "task6_init1_succ.mp4"
  },
  "ours_l90": {
   "instruction": "put the chocolate pudding to the left of the plate",
   "success": true,
   "init": 1,
-  "control_steps": 92,
+  "control_steps": 94,
   "source": "task69_init1_succ.mp4"
  },
  "ours_l10": {
   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
   "success": true,
   "init": 1,
-  "control_steps": 232,
+  "control_steps": 234,
   "source": "task6_init1_succ.mp4"
  }
 }

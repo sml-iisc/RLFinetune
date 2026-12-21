@@ -12,14 +12,14 @@ Success-filtered self-replay with a value-constraint controller (VAA-R), for flo
 
 ## Same policy, three ways of learning the new tasks
 
-Each column is one task and each row is one policy, all started from the same initial state. Left: a task of the *old* suite (LIBERO-90). Right: a task of the *new* suite (LIBERO-10) in the same scene.
+Each column is one task and each row is one policy, all started from the same initial state. Every cell shows the main camera (left) and the wrist camera (right). Left: a task of the *old* suite (LIBERO-90). Right: a task of the *new* suite (LIBERO-10) in the same scene.
 
 <!-- assets/grid.html is generated with the videos; the table below mirrors it -->
 <table align="center">
   <tr><th></th><th>old task (LIBERO-90)</th><th>new task (LIBERO-10)</th></tr>
-  <tr><th>base policy</th><td><img src="assets/grid_base_l90.gif" width="256"></td><td><img src="assets/grid_base_l10.gif" width="256"></td></tr>
-  <tr><th>naive fine-tuning</th><td><img src="assets/grid_naive_l90.gif" width="256"></td><td><img src="assets/grid_naive_l10.gif" width="256"></td></tr>
-  <tr><th>ours (VAA-R)</th><td><img src="assets/grid_ours_l90.gif" width="256"></td><td><img src="assets/grid_ours_l10.gif" width="256"></td></tr>
+  <tr><th>base policy</th><td><img src="assets/grid_base_l90.gif" width="512"></td><td><img src="assets/grid_base_l10.gif" width="512"></td></tr>
+  <tr><th>naive fine-tuning</th><td><img src="assets/grid_naive_l90.gif" width="512"></td><td><img src="assets/grid_naive_l10.gif" width="512"></td></tr>
+  <tr><th>ours (VAA-R)</th><td><img src="assets/grid_ours_l90.gif" width="512"></td><td><img src="assets/grid_ours_l10.gif" width="512"></td></tr>
 </table>
 <p align="center"><a href="assets/grid.mp4">Combined video (mp4)</a></p>
 
